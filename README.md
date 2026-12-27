@@ -2,7 +2,7 @@
 
 **Author:** `j0hnth3revel4t0r`  
 **Pack / Registry ID:** `j0hnth3revel4t0r-nodes`  
-**Version:** `1.0.0`
+**Version:** `1.0.1`
 
 An expandable ComfyUI custom-node pack. This repository is intended to hold multiple related utility nodes under one stable installation, rather than creating a separate custom-node repository for every node.
 
