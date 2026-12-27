@@ -1,0 +1,14 @@
+"""Template for a future ComfyUI node. Copy into the appropriate nodes/ folder."""
+
+
+class ExampleUtility:
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {}}
+
+    RETURN_TYPES = ()
+    FUNCTION = "run"
+    CATEGORY = "utils"
+
+    def run(self):
+        return ()

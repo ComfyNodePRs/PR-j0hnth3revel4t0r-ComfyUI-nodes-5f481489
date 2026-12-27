@@ -18,5 +18,6 @@ Repository = "https://github.com/Scout064/j0hnth3revel4t0r-ComfyUI-nodes"
 Issues = "https://github.com/Scout064/j0hnth3revel4t0r-ComfyUI-nodes/issues"
 
 [tool.comfy]
+# This PublisherId must exist in the Comfy Registry account before publishing.
 PublisherId = "j0hnth3revel4t0r"
 DisplayName = "j0hnth3revel4t0r Nodes"

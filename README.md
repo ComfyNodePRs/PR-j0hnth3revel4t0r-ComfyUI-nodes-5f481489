@@ -13,7 +13,7 @@ An expandable ComfyUI custom-node pack. This repository is intended to hold mult
 Deletes regular files matching:
 
 ```text
-%LOCALAPPDATA%\\Temp\\comfy-rife-*.tensor
+%LOCALAPPDATA%\Temp\comfy-rife-*.tensor
 ```
 
 The node:
