@@ -1,9 +1,9 @@
-"""Remove stale RIFE tensor files from the current user's Windows Temp folder."""
+"""Remove stale RIFE tensor files from the user's OS temporary directory."""
 
 from __future__ import annotations
 
 import logging
-import os
+import tempfile
 import uuid
 from pathlib import Path
 from typing import Any
@@ -29,12 +29,9 @@ class CleanupRifeTempTensors:
         return uuid.uuid4().hex
 
     def cleanup_and_forward(self, images: Any):
-        # LOCALAPPDATA normally resolves to C:\\Users\\<user>\\AppData\\Local.
-        local_app_data = os.environ.get("LOCALAPPDATA")
-        if local_app_data:
-            temp_dir = Path(local_app_data) / "Temp"
-        else:
-            temp_dir = Path.home() / "AppData" / "Local" / "Temp"
+        # tempfile.gettempdir() resolves the OS-specific temporary directory:
+        # the user's AppData\Local\Temp on Windows, /tmp on macOS and Linux.
+        temp_dir = Path(tempfile.gettempdir())
 
         if not temp_dir.is_dir():
             _LOGGER.warning("Temp directory does not exist: %s", temp_dir)

@@ -2,7 +2,7 @@
 
 **Author:** `j0hnth3revel4t0r`  
 **Pack / Registry ID:** `j0hnth3revel4t0r-nodes`  
-**Version:** `1.0.1`
+**Version:** `1.0.2`
 
 An expandable ComfyUI custom-node pack. This repository is intended to hold multiple related utility nodes under one stable installation, rather than creating a separate custom-node repository for every node.
 
@@ -10,21 +10,22 @@ An expandable ComfyUI custom-node pack. This repository is intended to hold mult
 
 ### Cleanup RIFE Temp Tensors
 
-Deletes regular files matching:
+Deletes regular files matching `comfy-rife-*.tensor` in the operating system's temporary directory:
 
-```text
-%LOCALAPPDATA%\Temp\comfy-rife-*.tensor
-```
+- **Windows:** `%LOCALAPPDATA%\Temp`
+- **macOS / Linux:** `/tmp` (or `$TMPDIR` if set)
 
 The node:
 
-- Only checks the current user's Windows Temp directory (not subdirectories).
+- Only checks the OS temporary directory (not subdirectories).
 - Only removes files matching `comfy-rife-*.tensor`.
 - Does not follow or delete symbolic links.
 - Passes the input `IMAGE` batch through unchanged.
 - Uses `IS_CHANGED` to force cleanup to execute on each workflow run, including when upstream image outputs are cached.
 
 Place it after the RIFE interpolation node and before the next consumer (for example Video Combine or Save Image).
+
+Supported on Windows, macOS and Linux since version 1.0.2. Earlier versions resolved the Windows Temp directory directly and were Windows-only.
 
 ## Installation
 
@@ -84,10 +85,10 @@ The package metadata is configured for the supplied publisher and this GitHub re
 - **Registry package ID:** `j0hnth3revel4t0r-nodes`
 - **Repository:** https://github.com/Scout064/j0hnth3revel4t0r-ComfyUI-nodes
 
-The package has not yet been published. After the repository is pushed, publish it through GitHub Actions:
+The package is published on the Comfy Registry. Registry version 1.0.1 was flagged by the Registry's automated security scan — a false positive: the node read the `LOCALAPPDATA` environment variable only to locate the Windows Temp directory, never to modify it. Flagged versions cannot be replaced in place; version 1.0.2 supersedes it and resolves the temp directory with Python's built-in `tempfile` module instead. Publish new versions through GitHub Actions:
 
 1. Create a Registry API key for the `j0hnth3revel4t0r` publisher in the Comfy Registry.
 2. Add it to this GitHub repository as an Actions secret named `REGISTRY_ACCESS_TOKEN`.
-3. Open **Actions → Publish to Comfy Registry → Run workflow**.
+3. Open **Actions → Publish to Comfy registry → Run workflow**.
 
-After the first successful publication, users can install the pack with `comfy node install j0hnth3revel4t0r-nodes`. Increment `version` in `pyproject.toml` for each subsequent release. The workflow is manual-triggered so the initial repository commit does not fail before the Registry secret is configured.
+After publication, users can install the pack with `comfy node install j0hnth3revel4t0r-nodes`. Increment `version` in `pyproject.toml` for each subsequent release. The workflow runs manually and also automatically whenever a commit pushed to `main` changes `pyproject.toml`, so a version bump publishes on its own.

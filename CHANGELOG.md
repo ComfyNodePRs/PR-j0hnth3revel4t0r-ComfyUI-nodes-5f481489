@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.2 - 2026-12-27
+
+- Fixed the Comfy Registry security-scan finding in Cleanup RIFE Temp Tensors: the `LOCALAPPDATA` environment-variable read — classified as `python_environment_manipulation` (a false positive; the value was only used to locate the Windows Temp directory) — is replaced with `tempfile.gettempdir()`.
+- Cleanup RIFE Temp Tensors is now cross-platform: it cleans the OS temporary directory on Windows, macOS and Linux instead of the Windows-only Temp folder.
+- Added an MIT `LICENSE` and declared it in `pyproject.toml`; the Registry previously reported an empty license.
+- Added macOS and Linux platform classifiers to `pyproject.toml`.
+- Synchronized the package version across `pyproject.toml`, `__init__.py` and `README.md`.
+- Supersedes Registry release 1.0.1, which remains published and flagged (registry versions are immutable).
+
+## 1.0.1 - 2026-12-27
+
+- Version bump for the initial Comfy Registry publication (no functional changes); later flagged by the Registry's automated security scan over the `LOCALAPPDATA` read.
+- Publishing workflow now also triggers automatically when a commit pushed to `main` changes `pyproject.toml`.
+
 ## 1.0.0 - 2026-12-27
 
 - Initial expandable ComfyUI node-pack structure, configured for the Comfy Registry.
